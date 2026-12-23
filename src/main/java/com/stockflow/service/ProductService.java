@@ -3,7 +3,7 @@ package com.stockflow.service;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
-
+import java.util.List;
 import com.stockflow.entity.Product;
 import com.stockflow.repository.ProductRepository;
 
@@ -26,4 +26,19 @@ public class ProductService {
 		return productRepository.save(product);
 	}
 
+	public List<Product> findAll() {
+		List<Product> procurartodos = productRepository.findAll();
+		
+	
+		return procurartodos;
+	}
+	
+	public Product findById(Long id) {
+		Optional<Product> procurarPorId = productRepository.findById(id);
+		
+	
+	return procurarPorId.orElseThrow(() -> new RuntimeException("Error! esse ID não existe"));
+		
+	 
+	}
 }

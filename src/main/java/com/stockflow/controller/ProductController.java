@@ -6,6 +6,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.http.ResponseEntity;
+import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import com.stockflow.dto.ProductRequest;
 import com.stockflow.entity.Product;
@@ -23,6 +26,10 @@ public class ProductController {
 		this.productService = productService;
 	}
 
+	// Método para criar um material.
+	// Recebe os dados JSON da requisição, convertidos pelo Spring
+	// em um objeto ProductRequest (DTO), e utiliza essas informações
+	// para construir uma entidade Product.
 	@PostMapping
 
 	public ResponseEntity<Product> create(@Valid @RequestBody ProductRequest request) {
@@ -32,4 +39,26 @@ public class ProductController {
 
 		return ResponseEntity.status(HttpStatus.CREATED).body(productService.save(product));
 	}
+	
+	// Método para listar todos os materiais.
+	@GetMapping
+	public ResponseEntity<List<Product>> find(){
+		
+		List<Product> findItems = productService.findAll();
+		
+		return ResponseEntity.status(HttpStatus.OK).body(findItems);
+	}
+	
+
+	// Método para buscar um material pelo ID.
+	@GetMapping("/{id}")
+	
+	public ResponseEntity<Product> findById(@PathVariable Long id){
+		
+		Product findById = productService.findById(id);
+		
+		return ResponseEntity.status(HttpStatus.OK).body(findById);
+		
+	}
+	
 }
