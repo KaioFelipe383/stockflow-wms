@@ -4,13 +4,16 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 import java.util.List;
+
+import com.stockflow.dto.ProductUpdateRequest;
 import com.stockflow.entity.Product;
 import com.stockflow.repository.ProductRepository;
+import com.stockflow.exception.ProductNotFoundException;
 
 @Service
 public class ProductService {
 
-	private ProductRepository productRepository;
+	private final ProductRepository productRepository;
 
 	public ProductService(ProductRepository productRepository) {
 		this.productRepository = productRepository;
@@ -37,8 +40,21 @@ public class ProductService {
 		Optional<Product> procurarPorId = productRepository.findById(id);
 		
 	
-	return procurarPorId.orElseThrow(() -> new RuntimeException("Error! esse ID não existe"));
+	return procurarPorId.orElseThrow(() -> 
+		new ProductNotFoundException("Produto não encontrado com ID: " + id));
 		
 	 
+	}
+	
+	
+	public Product update(Long id, ProductUpdateRequest request) {
+
+	    Product product = findById(id);
+
+	    product.setName(request.getName());
+	    product.setDescription(request.getDescription());
+	    product.setUnitOfMeasure(request.getUnitOfMeasure());
+
+	    return productRepository.save(product);
 	}
 }

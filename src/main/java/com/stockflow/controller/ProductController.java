@@ -2,6 +2,7 @@ package com.stockflow.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 import com.stockflow.dto.ProductRequest;
+import com.stockflow.dto.ProductUpdateRequest;
 import com.stockflow.entity.Product;
 import com.stockflow.service.ProductService;
 
@@ -59,6 +61,14 @@ public class ProductController {
 		
 		return ResponseEntity.status(HttpStatus.OK).body(findById);
 		
+	}
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<Product> update(@PathVariable Long id, @Valid @RequestBody ProductUpdateRequest request){
+		
+		Product update = productService.update(id, request);
+		
+		return ResponseEntity.status(HttpStatus.OK).body(update	);
 	}
 	
 }
