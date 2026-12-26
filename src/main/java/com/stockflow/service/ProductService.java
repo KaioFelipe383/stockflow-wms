@@ -5,6 +5,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
+
 import com.stockflow.dto.ProductUpdateRequest;
 import com.stockflow.entity.Product;
 import com.stockflow.repository.ProductRepository;
@@ -56,5 +57,22 @@ public class ProductService {
 	    product.setUnitOfMeasure(request.getUnitOfMeasure());
 
 	    return productRepository.save(product);
+	}
+	
+	public Product deactivate(Long id) {
+		
+		Product product = findById(id);
+		
+		product.deactivate();
+		
+		return productRepository.save(product);
+		
+	}
+	
+	public Product activate(Long id) {
+		Product product = findById(id);
+		
+		product.activate();
+		return productRepository.save(product);
 	}
 }

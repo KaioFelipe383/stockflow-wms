@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.http.ResponseEntity;
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 import com.stockflow.dto.ProductRequest;
@@ -63,12 +64,33 @@ public class ProductController {
 		
 	}
 	
+	//Método para alterar um material
 	@PutMapping("/{id}")
 	public ResponseEntity<Product> update(@PathVariable Long id, @Valid @RequestBody ProductUpdateRequest request){
 		
-		Product update = productService.update(id, request);
+		Product updateProduct = productService.update(id, request);
 		
-		return ResponseEntity.status(HttpStatus.OK).body(update	);
+		return ResponseEntity.status(HttpStatus.OK).body(updateProduct);
+	}
+	
+	
+	//Método para desativar um material
+	@PatchMapping("/{id}/deactivate")
+	public ResponseEntity<Product> deactivate(@PathVariable Long id){
+		
+		Product deactivated = productService.deactivate(id);
+		
+		return ResponseEntity.ok(deactivated);
+	}
+	
+	//Método para  ativar um material
+	@PatchMapping("/{id}/activate")
+	public ResponseEntity<Product> activate(@PathVariable Long id){
+		
+		Product activated = productService.activate(id);
+		
+		return ResponseEntity.ok(activated);
+		
 	}
 	
 }
